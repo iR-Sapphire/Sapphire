@@ -5,6 +5,7 @@
 ### I-Ready Cheat
 
  A cheat because CA sucks.
+ Join discord for cheat.
 
 [![Join the Sapphire Discord](https://img.shields.io/badge/Join%20Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/h7YNes76n2)
 
