@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b0914" />
+  <title>Sapphire</title>
+  <style>
+    :root {
+      --background: #0b0914;
+      --surface: #151220;
+      --surface-hover: #1b1729;
+      --border: #2c2740;
+      --text: #f7f5ff;
+      --muted: #aaa5bb;
+      --purple: #9d75ff;
+      --discord: #5865f2;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 50% 20%, rgba(157, 117, 255, 0.12), transparent 30rem),
+        var(--background);
+      color: var(--text);
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .page {
+      width: min(1120px, calc(100% - 40px));
+      margin-inline: auto;
+    }
+
+    nav {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 18px;
+      font-weight: 750;
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      display: block;
+      object-fit: contain;
+      filter: drop-shadow(0 6px 14px rgba(157, 117, 255, 0.24));
+    }
+
+    .github-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 40px;
+      padding: 0 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--muted);
+      font-size: 14px;
+      transition: 180ms ease;
+    }
+
+    .github-link:hover,
+    .github-link:focus-visible {
+      border-color: var(--purple);
+      color: var(--text);
+      background: var(--surface);
+      outline: none;
+    }
+
+    main {
+      min-height: calc(100vh - 76px);
+      display: grid;
+      align-content: center;
+      gap: 56px;
+      padding: 72px 0;
+    }
+
+    .hero {
+      max-width: 760px;
+      margin-inline: auto;
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      margin-bottom: 18px;
+      color: #baa5ef;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(48px, 8vw, 82px);
+      line-height: 0.98;
+      letter-spacing: -0.06em;
+    }
+
+    h1 span {
+      color: var(--purple);
+    }
+
+    .hero p {
+      max-width: 620px;
+      margin: 24px auto 30px;
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.7;
+    }
+
+    .actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .button {
+      min-width: 150px;
+      height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 700;
+      transition: transform 180ms ease, border-color 180ms ease, background 180ms ease;
+    }
+
+    .button:hover,
+    .button:focus-visible {
+      transform: translateY(-2px);
+      border-color: #51476d;
+      background: var(--surface-hover);
+      outline: none;
+    }
+
+    .button-primary {
+      border-color: var(--discord);
+      background: var(--discord);
+    }
+
+    .button-primary:hover,
+    .button-primary:focus-visible {
+      border-color: #7380ff;
+      background: #6571f5;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: rgba(21, 18, 32, 0.7);
+      overflow: hidden;
+    }
+
+    .feature {
+      min-height: 150px;
+      padding: 24px;
+    }
+
+    .feature + .feature {
+      border-left: 1px solid var(--border);
+    }
+
+    .feature-number {
+      color: var(--purple);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .feature h2 {
+      margin: 16px 0 8px;
+      font-size: 16px;
+    }
+
+    .feature p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    @media (max-width: 720px) {
+      .page {
+        width: min(100% - 28px, 1120px);
+      }
+
+      nav {
+        height: 68px;
+      }
+
+      main {
+        min-height: calc(100vh - 68px);
+        gap: 40px;
+        padding: 48px 0;
+      }
+
+      h1 {
+        font-size: clamp(44px, 15vw, 64px);
+      }
+
+      .hero p {
+        font-size: 16px;
+      }
+
+      .actions {
+        flex-direction: column;
+      }
+
+      .button {
+        width: 100%;
+      }
+
+      .features {
+        grid-template-columns: 1fr;
+      }
+
+      .feature {
+        min-height: auto;
+      }
+
+      .feature + .feature {
+        border-left: 0;
+        border-top: 1px solid var(--border);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <nav aria-label="Primary navigation">
+      <a class="brand" href="#" aria-label="Sapphire home">
+        <img class="brand-mark" src="assets/sapphire-logo.png" alt="" />
+        <span>Sapphire</span>
+      </a>
+
+      <a class="github-link" href="https://github.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit GitHub">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 .7A11.3 11.3 0 0 0 8.42 22.72c.57.1.78-.24.78-.54v-2.1c-3.17.69-3.84-1.35-3.84-1.35-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.24.73-1.52-2.53-.29-5.2-1.27-5.2-5.65 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.45.11-3.03 0 0 .96-.31 3.13 1.17A10.9 10.9 0 0 1 12 7.1c.97 0 1.94.13 2.85.38 2.17-1.48 3.12-1.17 3.12-1.17.63 1.58.23 2.74.12 3.03.73.8 1.17 1.82 1.17 3.07 0 4.39-2.67 5.36-5.22 5.64.41.35.78 1.05.78 2.12v3.06c0 .3.21.65.79.54A11.3 11.3 0 0 0 12 .7Z"/>
+        </svg>
+        GitHub
+      </a>
+    </nav>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <span class="eyebrow">I-ready Cheat</span>
+        <h1 id="hero-title">Sapphire</h1>
+        <p>A cheat because CA sucks</p>
+
+        <div class="actions">
+          <a class="button button-primary" href="https://discord.gg/h7YNes76n2" target="_blank" rel="noopener noreferrer">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M19.54 5.33A16.1 16.1 0 0 0 15.6 4l-.18.37a14.8 14.8 0 0 0-6.84 0L8.4 4a16.1 16.1 0 0 0-3.94 1.33C1.9 9.2 1.18 13 1.5 16.72A16.2 16.2 0 0 0 6.4 19.5l.94-1.29a10.3 10.3 0 0 1-1.48-.71l.36-.28c2.86 1.33 5.97 1.33 8.78 0l.37.28c-.48.26-.98.5-1.49.71l.94 1.29a16.2 16.2 0 0 0 4.9-2.78c.38-4.33-.66-8.1-3.18-11.39ZM8.7 14.41c-.86 0-1.56-.79-1.56-1.75 0-.97.69-1.75 1.56-1.75s1.57.79 1.56 1.75c0 .96-.69 1.75-1.56 1.75Zm6.6 0c-.86 0-1.56-.79-1.56-1.75 0-.97.69-1.75 1.56-1.75s1.57.79 1.56 1.75c0 .96-.69 1.75-1.56 1.75Z"/>
+            </svg>
+            Join Discord
+          </a>
+          <a class="button" href="https://github.com/" target="_blank" rel="noopener noreferrer">
+            View on GitHub
+          </a>
+        </div>
+      </section>
+
+      <section class="features" aria-label="Template features">
+        <article class="feature">
+          <h2>Skipper (Math)</h2>
+          <p>Skips math lessons automatically.</p>
+        </article>
+        <article class="feature">
+          <h2>Minute Farmer</h2>
+          <p>Designed to Farm Minutes for you so you do not have to sit there at your computer.</p>
+        </article>
+        <article class="feature">
+          <h2>100% on All Assignments</h2>
+          <p>Gives you 100% on all assignments even if you got an answer wrong.</p>
+        </article>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
